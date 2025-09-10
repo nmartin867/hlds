@@ -1,0 +1,14 @@
+services:
+  hlds:
+    build:
+      context: .
+      args:
+        - GAME=${GAME}
+    ports:
+      - "27015:27015/udp"
+      - "27015:27015"
+      - "26900:26900/udp"
+    environment:
+      - GAME=${GAME}
+    command: >
+      sh -c "+maxplayers 12 +log on"
